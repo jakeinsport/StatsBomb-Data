@@ -1,5 +1,6 @@
-from statsbombpy import sb
-import pandas as pd
+from statsbombpy import sb      #type: ignore
+import pandas as pd            #type: ignore
+
 
 def explore_competitions():
     """Display all available competitions with key identifiers"""
@@ -7,9 +8,10 @@ def explore_competitions():
     print("AVAILABLE COMPETITIONS")
     print("=" * 80)
     comps = sb.competitions()
-    print(comps[['competition_id', 'season_id', 'competition_name', 'season_name']].to_string(index=False))
+    print(comps[['competition_id', 'season_id', 'competition_name', 'season_name']].to_string(index=False))   # noqa
     print("\n")
     return comps
+
 
 def explore_matches(competition_id, season_id):
     """Display all matches for a specific competition and season"""
@@ -17,9 +19,10 @@ def explore_matches(competition_id, season_id):
     print(f"MATCHES - Competition ID: {competition_id}, Season ID: {season_id}")
     print("=" * 80)
     matches = sb.matches(competition_id=competition_id, season_id=season_id)
-    print(matches[['match_id', 'match_date', 'home_team', 'away_team', 'home_score', 'away_score']].to_string(index=False))
+    print(matches[['match_id', 'match_date', 'home_team', 'away_team', 'home_score', 'away_score']].to_string(index=False))     # noqa
     print("\n")
     return matches
+
 
 def explore_lineups(match_id):
     """Display lineups for a specific match"""
@@ -29,9 +32,10 @@ def explore_lineups(match_id):
     lineups = sb.lineups(match_id=match_id)
     for team, players in lineups.items():
         print(f"\n{team}:")
-        print(players[['player_name', 'jersey_number', 'positions']].to_string(index=False))
+        print(players[['player_name', 'jersey_number', 'positions']].to_string(index=False))       # noqa
     print("\n")
     return lineups
+
 
 def explore_events(match_id):
     """Display event data for a specific match"""
@@ -43,15 +47,16 @@ def explore_events(match_id):
     print(f"\nEvent types available: {events['type'].unique()}")
     print(f"\nColumns available: {list(events.columns)}")
     print("\nFirst 10 events:")
-    print(events[['minute', 'second', 'type', 'player', 'team']].head(10).to_string(index=False))
+    print(events[['minute', 'second', 'type', 'player', 'team']].head(10).to_string(index=False))   # noqa
     print("\n")
     return events
+
 
 def get_player_stats(match_id, player_name=None):
     """Get statistics for players in a match"""
     events = sb.events(match_id=match_id)
-    
-    if player_name:
+
+   if player_name: 
         player_events = events[events['player'] == player_name]
         print(f"\nStats for {player_name}:")
         print(f"Total actions: {len(player_events)}")
